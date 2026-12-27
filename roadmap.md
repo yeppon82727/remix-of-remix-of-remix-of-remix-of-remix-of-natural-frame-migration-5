@@ -243,3 +243,4 @@
 - [x] Slide Harga Beauty/Cowok: sisa putih di bawah kartu dan pita kontak yang rusak dirapikan
 - [x] Gambar stand demo nail art di depan GGS Beauty tanpa orang dan balon (Cewek Terbaru, paling atas)
 - [x] Story stand demo nail art dalam bingkai GGS Beauty dengan botol cat di meja dan tulisan Diskon 50% promo besok
+- [x] Feed demo nail art diskon 50% dengan tulisan kreatif dan elegan (sekeren poster Barber, tapi huruf feminin, tidak monoton)

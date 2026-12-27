@@ -3,7 +3,7 @@ the photo fills the canvas, the Beauty logo and keylined wordmark sit on it and 
 contact footer closes it; no veil, title or shadow. Photos are 3:4 PNGs already passed through
 scripts/beauty_light.py and scripts/perbesar_foto.py. Environment as build_nail_beauty.py
 (BEAUTY_BASE, NAIL_LOGO_FROM). Usage: build_hair_beauty.py OUT.png PHOTO.png
-Optional env: CENTER_Y (vertical crop centering 0-1), TEKS="small line|big line[|pill[|detail line]]" with TEKS_Y (top) and TEKS_LEBAR (ink width) (caption_layer)."""
+Optional env: CENTER_Y (vertical crop centering 0-1), TEKS="small line|big line[|pill[|detail line]]" with TEKS_Y (top) and TEKS_LEBAR (ink width) (caption_layer); JUDUL_ART with JUDUL_W, JUDUL_Y, JUDUL_GARIS=0 (no keyline); LABEL sticker pill."""
 import os, sys
 OUTPUT, PHOTO = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0], os.path.dirname(OUTPUT) + '/nail-frame/']
@@ -17,8 +17,25 @@ if os.environ.get('TEKS'):
     img.paste(cap, ((W - cap.width) // 2, int(os.environ.get('TEKS_Y', 800))), cap)
 # Optional title lettering instead of (or with) the caption: JUDUL_ART=transparent PNG, JUDUL_W wide, top at JUDUL_Y.
 if os.environ.get('JUDUL_ART'):
-    jd = judul_art_layer(os.environ['JUDUL_ART'], int(os.environ.get('JUDUL_W', 1500)))
+    jw = int(os.environ.get('JUDUL_W', 1500))
+    if os.environ.get('JUDUL_GARIS') == '0':   # lettering that already carries its own outline: no extra keyline
+        jd = Image.open(os.environ['JUDUL_ART']).convert('RGBA'); jd = jd.resize((jw, round(jd.height * jw / jd.width)), Image.LANCZOS)
+    else:
+        jd = judul_art_layer(os.environ['JUDUL_ART'], jw)
     img.paste(jd, ((W - jd.width) // 2, int(os.environ.get('JUDUL_Y', 1000))), jd)
+# Optional tilted sticker pill (LABEL text, centre LABEL_POS=x,y, LABEL_ROT degrees, LABEL_H text size): plum pill, gold edge, white heavy Nunito.
+if os.environ.get('LABEL'):
+    S = 2; f = ImageFont.truetype(FONTS + 'Nunito.ttf', int(os.environ.get('LABEL_H', 78)) * S); f.set_variation_by_axes([900])
+    x0, y0, x1, y1 = f.getbbox(os.environ['LABEL'])
+    ph = round((y1 - y0) * 2.3); pw = x1 - x0 + round(ph * 1.2); E = 9 * S
+    pil = Image.new('RGBA', (pw + 2 * E, ph + 2 * E), (0, 0, 0, 0)); d = ImageDraw.Draw(pil)
+    d.rounded_rectangle((0, 0, pil.width - 1, pil.height - 1), pil.height // 2, fill=(242, 193, 78))
+    d.rounded_rectangle((E, E, E + pw - 1, E + ph - 1), ph // 2, fill=(58, 15, 36))
+    d.text((pil.width // 2, pil.height // 2), os.environ['LABEL'], font=f, fill=(255, 255, 255), anchor='mm')
+    pil = pil.rotate(float(os.environ.get('LABEL_ROT', -7)), Image.BICUBIC, expand=True)
+    pil = pil.resize((pil.width // S, pil.height // S), Image.LANCZOS)
+    lx, ly = map(int, os.environ.get('LABEL_POS', '1080,1500').split(','))
+    img.paste(pil, (lx - pil.width // 2, ly - pil.height // 2), pil)
 img.paste(logo, LOGO_BOX, logo)
 img.paste(word_keyline, WORD_POS, word_keyline)
 img.paste(word_big, WORD_POS, word_big)
