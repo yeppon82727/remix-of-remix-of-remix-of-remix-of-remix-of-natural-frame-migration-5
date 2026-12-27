@@ -240,4 +240,4 @@
 - [x] Slide Nail: baris kuku asli polos 35.000 diberi keterangan "cat biasa"
 - [x] Slide Nail: baris "Fake nail" dihapus
 - [x] Poster Desember Ceria: syarat reservasi dihapus, diganti wajib follow Instagram atau TikTok GGS Beauty
-- [ ] Slide Harga Beauty/Cowok: sisa putih di bawah kartu dan pita kontak yang rusak dirapikan
+- [x] Slide Harga Beauty/Cowok: sisa putih di bawah kartu dan pita kontak yang rusak dirapikan
