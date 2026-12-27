@@ -242,3 +242,4 @@
 - [x] Poster Desember Ceria: syarat reservasi dihapus, diganti wajib follow Instagram atau TikTok GGS Beauty
 - [x] Slide Harga Beauty/Cowok: sisa putih di bawah kartu dan pita kontak yang rusak dirapikan
 - [x] Gambar stand demo nail art di depan GGS Beauty tanpa orang dan balon (Cewek Terbaru, paling atas)
+- [x] Story stand demo nail art dalam bingkai GGS Beauty dengan botol cat di meja dan tulisan Diskon 50% promo besok
