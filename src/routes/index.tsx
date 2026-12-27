@@ -75,7 +75,7 @@ import sopSambut from "@/assets/ggs-sop-karyawan-menyambut-pelanggan.png";
 import sopSapaan from "@/assets/ggs-sop-karyawan-kata-sapaan.png";
 import sopTanggung from "@/assets/ggs-sop-karyawan-tanggung-jawab-sanksi.png";
 import standNail from "@/assets/ggs-beauty-stand-demo-nail-art.png";
-import feedStandNail from "@/assets/ggs-beauty-feed-nail-art-ngopi-santai.png";
+import feedStandNail from "@/assets/ggs-beauty-feed-nail-art-ngopi-santai-diskon-50.png";
 import storyStandNail from "@/assets/ggs-beauty-story-stand-demo-nail-art-diskon-50.png";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png";
 import jamBuka from "@/assets/ggs-jam-buka-beauty-barber.png";
@@ -158,7 +158,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
-  { label: "Feed Nail Art Sambil Ngopi Santai", src: feedStandNail, file: "ggs-beauty-feed-nail-art-sambil-ngopi-santai-HD.png", alt: "Feed GGS Beauty: stand nail art di depan salon dengan botol cat kuku dan lampu UV di meja marmer, tulisan bergaya stiker Hari ini kita (huruf sambung putih), NAIL ART (huruf serif merah muda), sambil, dan Ngopi Santai (huruf sambung emas)" },
+  { label: "Feed Nail Art Sambil Ngopi Santai Diskon 50%", src: feedStandNail, file: "ggs-beauty-feed-nail-art-sambil-ngopi-santai-diskon-50-HD.png", alt: "Feed GGS Beauty: stand nail art di depan salon dengan botol cat kuku dan lampu UV di meja marmer, tulisan putih gading dan rose gold: Hari ini kita (huruf sambung), NAIL ART (huruf serif elegan), sambil ngopi santai (huruf sambung rose gold) dan label Diskon 50%" },
   { label: "Story Demo Nail Art Diskon 50%", src: storyStandNail, file: "ggs-beauty-story-demo-nail-art-diskon-50-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: stand demo nail art di depan salon tanpa orang, meja marmer putih dengan botol-botol cat kuku warna-warni, lampu UV, tablet, papan contoh warna dan bingkai contoh nail art, pohon sakura merah muda dan dinding kayu, dengan logo GGS Beauty, tulisan Demo langsung Nail Art, pil Promo besok dan Diskon 50%, serta pita kontak @ggsbeauty.hair.co dan 0823-4277-7723" },
   { label: "Stand Demo Nail Art", src: standNail, file: "ggs-beauty-stand-demo-nail-art-HD.png", width: 2160, height: 3840, alt: "Stand demo nail art di depan GGS Beauty tanpa orang dan tanpa balon: meja marmer putih berkaki kuning dengan papan contoh warna kuteks, tablet, bingkai putih berisi contoh nail art dan lampu meja, kursi kosong di belakangnya, pohon sakura merah muda, papan layanan salon, poster Salon Beauty & Spa dan hiasan pohon Natal di dinding kayu" },
   { label: "We Are Open Gaya Instagram", src: openInstagram, file: "ggs-beauty-we-are-open-gaya-instagram-HD.png", alt: "GGS Beauty We are open bergaya postingan Instagram: foto atas terapis memasang steamer rambut merah muda pada pelanggan yang wajahnya terlihat dari samping, kartu putih di tengah dengan ikon suka, komentar, kirim dan simpan, tulisan Disukai oleh pelanggan GGS dan lainnya, ggsbeauty.hair.co We are open, setiap hari 09.00 – 21.00, Yuk, booking sekarang, deretan label layanan Hair Cut, Colouring, Highlight, Creambath, Keratin, Smoothing, Nail Art dan Massage yang turun dari foto atas ke foto bawah, foto bawah terapis berhijab hitam mencatok rambut pelanggan dengan alat catok terlihat jelas, pita footer asli berisi Instagram dan nomor WhatsApp" },

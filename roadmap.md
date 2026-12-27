@@ -245,3 +245,4 @@
 - [x] Story stand demo nail art dalam bingkai GGS Beauty dengan botol cat di meja dan tulisan Diskon 50% promo besok
 - [x] Feed demo nail art diskon 50% dengan tulisan kreatif dan elegan (sekeren poster Barber, tapi huruf feminin, tidak monoton)
 - [x] Feed nail art: tulisan diganti "Hari ini kita nail art sambil ngopi santai"
+- [x] Feed nail art ngopi santai: tambah label kecil Diskon 50%, rombak warna dan huruf tulisan (pemilik kurang suka komposisi warna dan fontnya)
