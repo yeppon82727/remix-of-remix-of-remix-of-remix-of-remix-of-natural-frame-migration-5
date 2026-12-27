@@ -74,6 +74,7 @@ import sopAturan from "@/assets/ggs-sop-karyawan-aturan-umum.png";
 import sopSambut from "@/assets/ggs-sop-karyawan-menyambut-pelanggan.png";
 import sopSapaan from "@/assets/ggs-sop-karyawan-kata-sapaan.png";
 import sopTanggung from "@/assets/ggs-sop-karyawan-tanggung-jawab-sanksi.png";
+import standNail from "@/assets/ggs-beauty-stand-demo-nail-art.png";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png";
 import jamBuka from "@/assets/ggs-jam-buka-beauty-barber.png";
 import bukaKembali from "@/assets/ggs-buka-kembali-13-beauty-barber.png";
@@ -155,6 +156,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Stand Demo Nail Art", src: standNail, file: "ggs-beauty-stand-demo-nail-art-HD.png", width: 2160, height: 3840, alt: "Stand demo nail art di depan GGS Beauty tanpa orang dan tanpa balon: meja marmer putih berkaki kuning dengan papan contoh warna kuteks, tablet, bingkai putih berisi contoh nail art dan lampu meja, kursi kosong di belakangnya, pohon sakura merah muda, papan layanan salon, poster Salon Beauty & Spa dan hiasan pohon Natal di dinding kayu" },
   { label: "We Are Open Gaya Instagram", src: openInstagram, file: "ggs-beauty-we-are-open-gaya-instagram-HD.png", alt: "GGS Beauty We are open bergaya postingan Instagram: foto atas terapis memasang steamer rambut merah muda pada pelanggan yang wajahnya terlihat dari samping, kartu putih di tengah dengan ikon suka, komentar, kirim dan simpan, tulisan Disukai oleh pelanggan GGS dan lainnya, ggsbeauty.hair.co We are open, setiap hari 09.00 – 21.00, Yuk, booking sekarang, deretan label layanan Hair Cut, Colouring, Highlight, Creambath, Keratin, Smoothing, Nail Art dan Massage yang turun dari foto atas ke foto bawah, foto bawah terapis berhijab hitam mencatok rambut pelanggan dengan alat catok terlihat jelas, pita footer asli berisi Instagram dan nomor WhatsApp" },
   { label: "We Are Open Foto Atas Bawah", src: openAtasBawah, file: "ggs-beauty-we-are-open-atas-bawah-HD.png", alt: "GGS Beauty We are open: foto atas terapis berblazer merah muda memasang steamer rambut merah muda pada pelanggan yang wajahnya terlihat dari samping, dengan logo bulat dan tulisan Beauty, kartu di kiri bertuliskan We are open, setiap hari 09.00 – 21.00, foto bawah terapis berhijab hitam mencatok rambut pelanggan ber-highlight, pita footer asli berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Hidup Baru Syifa", src: feedSyifa, file: "ggs-beauty-feed-hidup-baru-syifa-HD.png", alt: "Feed 3:4 GGS Beauty: foto penuh rombongan GGS bersama pengantin di pelaminan bertirai merah dan bunga putih, dengan logo Beauty, tulisan Selamat menempuh hidup baru, Syifa, pil Capster GGS Beauty dan pita kontak di bawah" },
