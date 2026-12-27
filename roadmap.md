@@ -244,3 +244,4 @@
 - [x] Gambar stand demo nail art di depan GGS Beauty tanpa orang dan balon (Cewek Terbaru, paling atas)
 - [x] Story stand demo nail art dalam bingkai GGS Beauty dengan botol cat di meja dan tulisan Diskon 50% promo besok
 - [x] Feed demo nail art diskon 50% dengan tulisan kreatif dan elegan (sekeren poster Barber, tapi huruf feminin, tidak monoton)
+- [x] Feed nail art: tulisan diganti "Hari ini kita nail art sambil ngopi santai"
