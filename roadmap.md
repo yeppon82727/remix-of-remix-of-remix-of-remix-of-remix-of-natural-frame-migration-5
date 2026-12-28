@@ -252,3 +252,4 @@
 - [x] Feed promo Reflexy & Colouring: label beranak panah "Reflexy" ke cewek duduk dan "Colouring" ke cewek berdiri.
 - [x] Feed promo Reflexy & Colouring: huruf sambung (latin) diganti huruf tegak.
 - [x] Feed promo 50% hari ini dari foto cat kuku di pantai (Cewek Terbaru, paling atas).
+- [x] Feed promo 50% Nail Art: tulisan dibuat menyatu dengan foto (huruf 3D seperti contoh desain yang dikirim pemilik).
