@@ -18,6 +18,7 @@ import promo from "@/assets/ggs-promo-desember-ceria-50.png";
 import promoMassage from "@/assets/ggs-promo-desember-ceria-massage-50.png";
 import promoNailArt from "@/assets/ggs-promo-desember-ceria-nail-art-50.png";
 import promoKeratin from "@/assets/ggs-promo-desember-ceria-keratin-50.png";
+import promoColouring from "@/assets/ggs-promo-desember-ceria-colouring-50.png";
 import syarat from "@/assets/ggs-promo-weekend-syarat-reservasi-15.png";
 import reminder from "@/assets/ggs-reminder-promo-minggu-13-desember.png";
 import story from "@/assets/ggs-story-reservasi-nail-menyatu-halus.png";
@@ -121,6 +122,7 @@ export const Route = createFileRoute("/")({
 type Poster = { label: string; src: string; file: string; alt: string; width?: number; height?: number; video?: { poster: string }; overlay?: boolean };
 
 const PROMO: Poster[] = [
+  { label: "Desember Ceria Colouring 50%", src: promoColouring, file: "ggs-promo-desember-ceria-colouring-50-HD.png", alt: "GGS Beauty dan GGS Barber, promo Desember Ceria hanya Selasa, 29 Desember 2026: diskon 50% khusus Colouring, wajib reservasi, hubungi admin untuk booking; tulisan tiga dimensi DESEMBER CERIA putih gading dan rose gold berhias bunga kamboja di atas pelanggan berambut panjang bergelombang warna cokelat karamel dilihat dari belakang yang rambutnya sedang diwarnai dengan kuas di atas kertas foil, mangkuk pewarna rambut di meja kecil di taman tropis" },
   { label: "Desember Ceria Keratin 50%", src: promoKeratin, file: "ggs-promo-desember-ceria-keratin-50-HD.png", alt: "GGS Beauty dan GGS Barber, promo Desember Ceria hanya Selasa, 29 Desember 2026: diskon 50% Keratin Treatment & Smoothing, wajib reservasi, hubungi admin untuk booking; tulisan tiga dimensi DESEMBER CERIA putih gading dan rose gold berhias bunga kamboja di atas pelanggan berambut panjang lurus berkilau dilihat dari belakang yang rambutnya sedang dicatok dengan catokan rose gold, mangkuk krim keratin dan botol perawatan di meja kecil di taman tropis" },
   { label: "Desember Ceria Nail Art 50%", src: promoNailArt, file: "ggs-promo-desember-ceria-nail-art-50-HD.png", alt: "GGS Beauty dan GGS Barber, promo Desember Ceria hanya Selasa, 29 Desember 2026: diskon 50% khusus nail art, wajib reservasi, hubungi admin untuk booking; tulisan tiga dimensi DESEMBER CERIA putih gading dan rose gold berhias bunga kamboja di atas tangan pelanggan yang kukunya sedang dilukis motif kamboja, dengan deretan botol cat kuku di meja marmer di taman tropis" },
   { label: "Desember Ceria Massage 50%", src: promoMassage, file: "ggs-promo-desember-ceria-massage-50-HD.png", alt: "GGS Beauty dan GGS Barber, promo Desember Ceria hanya Selasa, 29 Desember 2026: diskon 50% khusus massage, wajib reservasi, hubungi admin untuk booking; tulisan tiga dimensi DESEMBER CERIA putih gading dan rose gold berhias bunga kamboja di atas pasangan cowok dan cewek yang sedang dipijat berdampingan di spa taman tropis" },
