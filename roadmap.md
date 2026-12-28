@@ -248,3 +248,4 @@
 - [x] Feed nail art ngopi santai: tambah label kecil Diskon 50%, rombak warna dan huruf tulisan (pemilik kurang suka komposisi warna dan fontnya)
 
 - [x] Poster feed We Are Open Barber Cowok (tulisan blok gaya Barber, jam buka), tampil di halaman.
+- [x] Feed promo hari ini 50% Reflexy dan Coloring dari foto salon pemilik, kata-kata dirapikan ("Kapan lagi treatment harga terjangkau dengan super layanan"), tampil di halaman.

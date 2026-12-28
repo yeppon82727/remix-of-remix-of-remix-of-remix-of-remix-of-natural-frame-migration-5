@@ -3,7 +3,7 @@ the photo fills the canvas, the Beauty logo and keylined wordmark sit on it and 
 contact footer closes it; no veil, title or shadow. Photos are 3:4 PNGs already passed through
 scripts/beauty_light.py and scripts/perbesar_foto.py. Environment as build_nail_beauty.py
 (BEAUTY_BASE, NAIL_LOGO_FROM). Usage: build_hair_beauty.py OUT.png PHOTO.png
-Optional env: CENTER_Y (vertical crop centering 0-1), TEKS="small line|big line[|pill[|detail line]]" with TEKS_Y (top) and TEKS_LEBAR (ink width) (caption_layer); JUDUL_ART with JUDUL_W, JUDUL_Y, JUDUL_GARIS=0 (no keyline); LABEL sticker pill."""
+Optional env: CENTER_Y (vertical crop centering 0-1), TEKS="small line|big line[|pill[|detail line]]" with TEKS_Y (top) and TEKS_LEBAR (ink width) (caption_layer); JUDUL_ART with JUDUL_W, JUDUL_Y, JUDUL_GARIS=0 (no keyline); LABEL sticker pill; VEIL_Y/VEIL_A top plum veil; SLOGAN band with SLOGAN_Y, SLOGAN_H."""
 import os, sys
 OUTPUT, PHOTO = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0], os.path.dirname(OUTPUT) + '/nail-frame/']
@@ -12,6 +12,20 @@ from pertajam_foto import tajam
 
 img = ImageOps.fit(Image.open(PHOTO).convert('RGB'), (W, H), method=Image.Resampling.LANCZOS, centering=(.5, float(os.environ.get('CENTER_Y', .5))))
 img = tajam(img, 1.2, 50, 2)
+# Optional plum veil over the top (VEIL_Y rows, VEIL_A opacities) so light lettering reads on a bright photo.
+if os.environ.get('VEIL_Y'):
+    import numpy as np
+    vy, va = [list(map(float, os.environ[k].split(','))) for k in ('VEIL_Y', 'VEIL_A')]
+    vm = Image.fromarray((np.interp(np.arange(H), vy, va) * 255).astype('uint8')[:, None]).resize((W, H))
+    img.paste(Image.new('RGB', (W, H), (44, 12, 28)), (0, 0), vm)
+# Optional slogan band (SLOGAN text, top SLOGAN_Y, text size SLOGAN_H): translucent plum pill, rose-gold hairline, ivory Playfair italic.
+if os.environ.get('SLOGAN'):
+    f = ImageFont.truetype(FONTS + 'PlayfairDisplay-Italic.ttf', int(os.environ.get('SLOGAN_H', 84))); f.set_variation_by_axes([600])
+    tw = ImageDraw.Draw(img).textlength(os.environ['SLOGAN'], font=f); bh = round(f.size * 2.1); bw = round(tw + bh * 1.3)
+    sy = int(os.environ.get('SLOGAN_Y', 2360)); band = Image.new('RGBA', (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(band)
+    d.rounded_rectangle((0, 0, bw - 1, bh - 1), bh // 2, fill=(44, 12, 28, 215), outline=(232, 180, 160), width=4)
+    d.text((bw // 2, bh // 2), os.environ['SLOGAN'], font=f, fill=(255, 246, 236), anchor='mm')
+    img.paste(band, ((W - bw) // 2, sy), band)
 if os.environ.get('TEKS'):
     cap = caption_layer(*os.environ['TEKS'].split('|'), lebar=int(os.environ.get('TEKS_LEBAR', 1080)))
     img.paste(cap, ((W - cap.width) // 2, int(os.environ.get('TEKS_Y', 800))), cap)
