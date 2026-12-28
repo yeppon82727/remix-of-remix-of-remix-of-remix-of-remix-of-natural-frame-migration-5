@@ -257,3 +257,4 @@
 - [x] Poster Desember Ceria tersendiri untuk Nail Art: Selasa 29 Desember 2026, diskon 50%, wajib reservasi (Promo Bersama, paling atas).
 - [x] Poster Desember Ceria tersendiri untuk Keratin Treatment dan Keratin Smoothing: Selasa 29 Desember 2026, diskon 50%, wajib reservasi (Promo Bersama, paling atas).
 - [x] Poster Desember Ceria tersendiri untuk Colouring: Selasa 29 Desember 2026, diskon 50%, wajib reservasi (Promo Bersama, paling atas).
+- [x] Poster Desember Ceria Massage: tulisan judul dikecilkan supaya sama besar dengan poster Nail Art, Keratin dan Colouring.
