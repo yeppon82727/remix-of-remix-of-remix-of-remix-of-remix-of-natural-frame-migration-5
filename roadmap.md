@@ -255,3 +255,4 @@
 - [x] Feed promo 50% Nail Art: tulisan dibuat menyatu dengan foto (huruf 3D seperti contoh desain yang dikirim pemilik).
 - [x] Poster Desember Ceria baru untuk Selasa 29 Desember 2026: diskon 50% khusus massage, wajib reservasi, foto pasangan dipijat (Promo Bersama, paling atas).
 - [x] Poster Desember Ceria tersendiri untuk Nail Art: Selasa 29 Desember 2026, diskon 50%, wajib reservasi (Promo Bersama, paling atas).
+- [x] Poster Desember Ceria tersendiri untuk Keratin Treatment dan Keratin Smoothing: Selasa 29 Desember 2026, diskon 50%, wajib reservasi (Promo Bersama, paling atas).
