@@ -259,3 +259,4 @@
 - [x] Poster Desember Ceria tersendiri untuk Colouring: Selasa 29 Desember 2026, diskon 50%, wajib reservasi (Promo Bersama, paling atas).
 - [x] Poster Desember Ceria Massage: tulisan judul dikecilkan supaya sama besar dengan poster Nail Art, Keratin dan Colouring.
 - [x] Poster Desember Ceria Massage: foto pasangan dinaikkan dan diperbesar supaya tidak ada langit kosong di bawah judul.
+- [x] Poster Desember Ceria pengingat: "Jangan sampai kehabisan promo untuk persiapan akhir tahun dan mempercantik diri" + "Admin fast respon 24 jam untuk reservasi"; kata-katanya diperbagus

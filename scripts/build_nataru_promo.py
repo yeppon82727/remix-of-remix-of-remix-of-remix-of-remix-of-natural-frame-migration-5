@@ -1,7 +1,7 @@
 """GGS Beauty x GGS Barber Nataru (Natal & Tahun Baru) promo poster, 2160x2880: 30% off selected treatments,
 14-31 Desember 2026, reservation with full payment only (no walk-ins). Full-bleed photo of a woman and a man in Santa
 hats under the lifted collab header and two-brand footer (build_contact_center_collab.py above its "# --- content" marker).
-Env PCT, DATES, WHAT, TERMS (two lines, 'a|b'), PHOTO_DY, PHOTO_SCALE, PLAK_Y (plaque top) and PITA=0 (no footer ribbons) override the offer words and the layout (the Desember Ceria 50% poster reuses this layout with a holiday artwork).
+Env PCT, DATES, WHAT, TERMS (two lines, 'a|b'), PHOTO_DY, PHOTO_SCALE, PLAK_Y (plaque top), SLOGAN/SLOGAN_Y (words over the art) and PITA=0 (no footer ribbons) override the offer words and the layout (the Desember Ceria 50% poster reuses this layout with a holiday artwork).
 Run with COLLAB_DIR holding collab.png, fonts/ (plus montserrat.ttf) and foto.png (the generated Santa-hat photo)."""
 import os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contact_center_collab.py')).read().split('# --- content')[0])
@@ -26,6 +26,19 @@ PITA = os.environ.get('PITA', '1') != '0'          # PITA=0: no two-brand footer
 if PITA:
     shadow(img, both, (0, -10), 30, .4); shadow(img, med, (0, 12), 22, .45)
     img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
+
+# --- optional slogan over the art (env SLOGAN='headline|line|small caps line', SLOGAN_Y = headline centre): ivory and
+# rose-gold upright type on a soft plum veil that fades out above and below
+SLOGAN = [t for t in os.environ.get('SLOGAN', '').split('|') if t]
+if SLOGAN:
+    sy = int(os.environ.get('SLOGAN_Y', 1850)); PLUM, IVORY, RGOLD = (58, 16, 44), (255, 246, 236), (240, 190, 170)
+    va = np.interp(np.arange(H), [sy - 330, sy - 110, sy + 330, sy + 520], [0, .62, .62, 0])[:, None, None].astype(np.float32)
+    img = Image.fromarray((np.asarray(img, np.float32) * (1 - va) + np.array(PLUM, np.float32) * va).astype(np.uint8))
+    lay = [(F('playfair', 132, 800), IVORY, 0), (F('dmsans', 62, 600), RGOLD, 128), (F('dmsans', 44, 700), IVORY, 222)]
+    tm = Image.new('L', (W, H), 0); td = ImageDraw.Draw(tm)
+    for t, (f, c, dy) in zip(SLOGAN, lay): td.text((CX, sy + dy), t, font=f, fill=255, anchor='mm')
+    shadow(img, tm, (0, 6), 10, .6, PLUM); d = ImageDraw.Draw(img)
+    for t, (f, c, dy) in zip(SLOGAN, lay): d.text((CX, sy + dy), t, font=f, fill=c, anchor='mm')
 
 # --- offer plaque across the bottom: the discount on the left, what and how on the right
 py0 = int(os.environ.get('PLAK_Y', 2160)); px0, px1, py1 = 110, 2050, py0 + 296
