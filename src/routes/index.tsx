@@ -52,6 +52,8 @@ import openAtasBawah from "@/assets/ggs-beauty-we-are-open-atas-bawah.png";
 import perkenalkanKuKuku from "@/assets/ggs-beauty-perkenalkan-ku-kuku.png";
 import nailNatal from "@/assets/ggs-beauty-nail-art-natal-we-are-open.png";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4";
+import reelsRemasJeruk from "@/assets/ggs-beauty-reels-nail-art-remas-jeruk.mp4";
+import reelsRemasJerukSampul from "@/assets/ggs-beauty-reels-nail-art-remas-jeruk-sampul.jpg";
 import feedSyifa from "@/assets/ggs-beauty-feed-hidup-baru-syifa.png";
 import storySyifa from "@/assets/ggs-beauty-story-hidup-baru-syifa.png";
 import feedAkustikFoto from "@/assets/ggs-beauty-feed-akustik-malam-natal-foto.png";
@@ -172,6 +174,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Reels Nail Art Remas Jeruk", src: reelsRemasJeruk, file: "ggs-beauty-reels-nail-art-remas-jeruk.mp4", width: 1080, height: 1920, alt: "Video Reels 9:16 tampak nyata: tangan dengan kuku nail art putih gading bermotif bunga kamboja, nude dan rose gold meremas jeruk segar sampai airnya menetes di pergelangan, latar merah muda polos", video: { poster: reelsRemasJerukSampul } },
   { label: "Feed Promo Hari Ini 50% Nail Art", src: feedPromoNailArt, file: "ggs-beauty-feed-promo-hari-ini-nail-art-50-HD.png", alt: "GGS Beauty, feed Promo Hari Ini Diskon 50%: tulisan tiga dimensi putih gading dan rose gold yang melayang di langit biru dengan kelopak sakura, pita Khusus Nail Art, di bawahnya botol-botol cat kuku dan tatakan GGS Studio Beauty di atas pasir dengan bunga sakura dan laut, pita footer berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Promo Hari Ini 50% Reflexy & Colouring", src: feedPromoReflexy, file: "ggs-beauty-feed-promo-hari-ini-reflexy-colouring-50-HD.png", alt: "GGS Beauty, feed Promo Hari Ini Diskon 50% Reflexy & Colouring: tulisan huruf tegak putih gading dan rose gold di atas foto salon, terapis memijat kaki pelanggan yang duduk di kursi salon sementara terapis lain mengeringkan rambutnya, label beranak panah Reflexy ke terapis yang duduk dan Colouring ke terapis yang berdiri, kalimat Kapan lagi? Treatment terjangkau, layanan super., pita footer berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Nail Art Sambil Ngopi Santai Diskon 50%", src: feedStandNail, file: "ggs-beauty-feed-nail-art-sambil-ngopi-santai-diskon-50-HD.png", alt: "Feed GGS Beauty: stand nail art di depan salon dengan botol cat kuku dan lampu UV di meja marmer, tulisan putih gading dan rose gold: Hari ini kita (huruf sambung), NAIL ART (huruf serif elegan), sambil ngopi santai (huruf sambung rose gold) dan label Diskon 50%" },
@@ -294,7 +297,7 @@ function Index() {
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];
   const isPakem = GROUPS[group]?.label === "Pakem Cowok";
-  const groupVideo = posters.find((x) => x.video);
+  const groupVideo = posters.find((x) => x.video && !x.height);
   const imageSrc = p && !isPakem ? p.src : null;
   useEffect(() => {
     // Phones save through the share sheet, which needs the file ready before the tap.
@@ -333,7 +336,7 @@ function Index() {
       </div>
       {isPakem ? <PakemCowok /> : p && <section className="flex w-full max-w-[540px] flex-col items-center gap-4">
         {p.video ? (
-          <video key={p.src} src={p.src} poster={p.video.poster} aria-label={p.alt} controls loop playsInline preload="metadata" className="aspect-[3/4] w-full bg-paper shadow-poster" />
+          <video key={p.src} src={p.src} poster={p.video.poster} aria-label={p.alt} controls loop playsInline preload="metadata" className={`${p.height ? "aspect-[9/16]" : "aspect-[3/4]"} w-full bg-paper shadow-poster`} />
         ) : (
           <img key={p.src} src={p.src} alt={p.alt} width={p.width ?? 2160} height={p.height ?? 2880} fetchPriority="high" className={p.overlay ? `h-auto w-full bg-[repeating-conic-gradient(#d4d4d8_0_25%,#f4f4f5_0_50%)] bg-[length:24px_24px] ${p.width ? "rounded-xl p-4" : "shadow-poster"}` : "h-auto w-full shadow-poster"} />
         )}
