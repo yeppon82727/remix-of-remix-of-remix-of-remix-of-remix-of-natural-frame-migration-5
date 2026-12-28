@@ -253,3 +253,4 @@
 - [x] Feed promo Reflexy & Colouring: huruf sambung (latin) diganti huruf tegak.
 - [x] Feed promo 50% hari ini dari foto cat kuku di pantai (Cewek Terbaru, paling atas).
 - [x] Feed promo 50% Nail Art: tulisan dibuat menyatu dengan foto (huruf 3D seperti contoh desain yang dikirim pemilik).
+- [x] Poster Desember Ceria baru untuk Selasa 29 Desember 2026: diskon 50% khusus massage, wajib reservasi, foto pasangan dipijat (Promo Bersama, paling atas).
