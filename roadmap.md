@@ -249,4 +249,4 @@
 
 - [x] Poster feed We Are Open Barber Cowok (tulisan blok gaya Barber, jam buka), tampil di halaman.
 - [x] Feed promo hari ini 50% Reflexy dan Coloring dari foto salon pemilik, kata-kata dirapikan ("Kapan lagi treatment harga terjangkau dengan super layanan"), tampil di halaman.
-- [ ] Feed promo Reflexy & Colouring: label beranak panah "Reflexy" ke cewek duduk dan "Colouring" ke cewek berdiri.
+- [x] Feed promo Reflexy & Colouring: label beranak panah "Reflexy" ke cewek duduk dan "Colouring" ke cewek berdiri.
