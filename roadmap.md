@@ -251,3 +251,4 @@
 - [x] Feed promo hari ini 50% Reflexy dan Coloring dari foto salon pemilik, kata-kata dirapikan ("Kapan lagi treatment harga terjangkau dengan super layanan"), tampil di halaman.
 - [x] Feed promo Reflexy & Colouring: label beranak panah "Reflexy" ke cewek duduk dan "Colouring" ke cewek berdiri.
 - [x] Feed promo Reflexy & Colouring: huruf sambung (latin) diganti huruf tegak.
+- [x] Feed promo 50% hari ini dari foto cat kuku di pantai (Cewek Terbaru, paling atas).

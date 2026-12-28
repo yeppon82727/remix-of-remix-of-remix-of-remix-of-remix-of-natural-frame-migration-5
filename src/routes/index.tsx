@@ -99,6 +99,7 @@ import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
 import openCowok from "@/assets/ggs-cowok-we-are-open.png";
 import feedPromoReflexy from "@/assets/ggs-beauty-feed-promo-hari-ini-reflexy-colouring-50.png";
+import feedPromoNailArt from "@/assets/ggs-beauty-feed-promo-hari-ini-nail-art-50.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -161,6 +162,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Feed Promo Hari Ini 50% Nail Art", src: feedPromoNailArt, file: "ggs-beauty-feed-promo-hari-ini-nail-art-50-HD.png", alt: "GGS Beauty, feed Promo Hari Ini Diskon 50%: tulisan huruf tegak putih gading dan rose gold di langit biru, di bawahnya botol-botol cat kuku dan tatakan GGS Studio Beauty di atas pasir dengan bunga sakura dan laut, kalimat Khusus Nail Art, hanya hari ini, pita footer berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Promo Hari Ini 50% Reflexy & Colouring", src: feedPromoReflexy, file: "ggs-beauty-feed-promo-hari-ini-reflexy-colouring-50-HD.png", alt: "GGS Beauty, feed Promo Hari Ini Diskon 50% Reflexy & Colouring: tulisan huruf tegak putih gading dan rose gold di atas foto salon, terapis memijat kaki pelanggan yang duduk di kursi salon sementara terapis lain mengeringkan rambutnya, label beranak panah Reflexy ke terapis yang duduk dan Colouring ke terapis yang berdiri, kalimat Kapan lagi? Treatment terjangkau, layanan super., pita footer berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Nail Art Sambil Ngopi Santai Diskon 50%", src: feedStandNail, file: "ggs-beauty-feed-nail-art-sambil-ngopi-santai-diskon-50-HD.png", alt: "Feed GGS Beauty: stand nail art di depan salon dengan botol cat kuku dan lampu UV di meja marmer, tulisan putih gading dan rose gold: Hari ini kita (huruf sambung), NAIL ART (huruf serif elegan), sambil ngopi santai (huruf sambung rose gold) dan label Diskon 50%" },
   { label: "Story Demo Nail Art Diskon 50%", src: storyStandNail, file: "ggs-beauty-story-demo-nail-art-diskon-50-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: stand demo nail art di depan salon tanpa orang, meja marmer putih dengan botol-botol cat kuku warna-warni, lampu UV, tablet, papan contoh warna dan bingkai contoh nail art, pohon sakura merah muda dan dinding kayu, dengan logo GGS Beauty, tulisan Demo langsung Nail Art, pil Promo besok dan Diskon 50%, serta pita kontak @ggsbeauty.hair.co dan 0823-4277-7723" },
