@@ -97,6 +97,7 @@ import frameBersama from "@/assets/ggs-frame-bersama-feed.png";
 import reelsPijatan from "@/assets/ggs-reels-sampul-pijatan-barber.png";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
+import openCowok from "@/assets/ggs-cowok-we-are-open.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -115,6 +116,7 @@ export const Route = createFileRoute("/")({
 type Poster = { label: string; src: string; file: string; alt: string; width?: number; height?: number; video?: { poster: string }; overlay?: boolean };
 
 const PROMO: Poster[] = [
+  { label: "We Are Open Cowok", src: openCowok, file: "ggs-cowok-we-are-open-HD.png", alt: "GGS Barber Hairstudio: tulisan blok We Are Open putih dan emas di atas foto capster memotong rambut pelanggan, jam buka 08.00 – 22.00" },
   { label: "Kita Buka Kembali (Wajah)", src: bukaKembaliWajah, file: "ggs-kita-buka-kembali-wajah-beauty-barber-HD.png", alt: "Pengumuman GGS Beauty dan GGS Barber: Kita Buka Kembali, hari ini mulai pukul 13.00, dengan foto satu wajah yang setengahnya perempuan berambut panjang di latar merah muda dan setengahnya laki-laki berambut pendek di latar gelap" },
   { label: "Buka Kembali 13.00", src: bukaKembali, file: "ggs-buka-kembali-13-beauty-barber-HD.png", alt: "Pengumuman GGS Beauty dan GGS Barber: Buka Kembali, hari ini kami buka mulai pukul 13.00, dengan foto ruang salon GGS Beauty dan ruang GGS Barber, header dan footer kedua brand" },
   { label: "Merry Christmas", src: merryChristmas, file: "ggs-merry-christmas-beauty-barber-HD.png", alt: "GGS Beauty dan GGS Barber, ucapan Merry Christmas 25 Desember 2026: Santa kartun keluar dari postingan feed, tangannya menjulur melewati kolom caption dan menarik rambut pelanggan kartun ke atas dengan catokan di salon pink" },
