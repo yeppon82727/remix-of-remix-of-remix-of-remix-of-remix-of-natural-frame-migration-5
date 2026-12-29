@@ -264,3 +264,5 @@
 - [x] Feed Before & After Hair Color GGS Beauty dari dua foto pemilik (rambut cokelat → merah burgundy), tampil di Cewek Terbaru.
 - [x] Before After Hair Color: tetap foto asli dipisah garis (bukan gambar AI, biar real), tulisan tidak menutupi rambut, tanpa bintang.
 - [x] Poster pengumuman "Full Booking Massage Pria" hari ini (Promo Bersama, paling atas), kata-kata diperbagus, ajakan reservasi untuk besok.
+- [x] Poster pengumuman "Full Booking Nail Art 09.00 – 12.30, Open 12.30 – 21.00" (Promo Bersama, paling atas).
+- [x] Poster Full Booking Nail Art: pakai foto nail art kiriman pemilik, fotonya diperbagus.
