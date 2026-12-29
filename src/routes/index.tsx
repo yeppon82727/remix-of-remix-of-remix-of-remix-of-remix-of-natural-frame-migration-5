@@ -55,8 +55,8 @@ import perkenalkanKuKuku from "@/assets/ggs-beauty-perkenalkan-ku-kuku.png";
 import nailNatal from "@/assets/ggs-beauty-nail-art-natal-we-are-open.png";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4";
 import beforeAfterHairColor from "@/assets/ggs-beauty-feed-before-after-hair-color.png";
-import reelsRuteMotor from "@/assets/ggs-beauty-reels-rute-motor.mp4";
-import reelsRuteMotorSampul from "@/assets/ggs-beauty-reels-rute-motor-sampul.jpg";
+import reelsLokasi from "@/assets/ggs-beauty-reels-lokasi-ggs-beauty.mp4";
+import reelsLokasiSampul from "@/assets/ggs-beauty-reels-lokasi-ggs-beauty-sampul.jpg";
 import reelsRemasJeruk from "@/assets/ggs-beauty-reels-nail-art-remas-jeruk.mp4";
 import reelsRemasJerukSampul from "@/assets/ggs-beauty-reels-nail-art-remas-jeruk-sampul.jpg";
 import feedSyifa from "@/assets/ggs-beauty-feed-hidup-baru-syifa.png";
@@ -182,7 +182,7 @@ const LIBUR: Poster[] = [
 
 const CEWEK_TERBARU: Poster[] = [
   { label: "Before After Hair Color", src: beforeAfterHairColor, file: "ggs-beauty-feed-before-after-hair-color-HD.png", alt: "Feed GGS Beauty Before & After Hair Color: kiri rambut panjang cokelat sebelum diwarnai, kanan rambut merah burgundy berkilau bergelombang setelah diwarnai, dipisah garis miring putih-merah muda; kartu putih kecil di atas kepala berisi judul Hair Color merah muda dan tulisan before, panah, pil after!; @ggsbeauty.hair.co, Book Now, 0823-4277-7723" },
-  { label: "Reels Rute Motor ke GGS Beauty", src: reelsRuteMotor, file: "ggs-beauty-reels-rute-motor.mp4", width: 1080, height: 1920, alt: "Video animasi Reels 9:16: dua pengendara motor matic berhelm dari arah Jayaraga dan dari arah Bandung menuju GGS Beauty di Jl. Cimanuk, Garut, di sebelah Pom Bensin Cimanuk", video: { poster: reelsRuteMotorSampul } },
+  { label: "Reels Lokasi GGS Beauty", src: reelsLokasi, file: "ggs-beauty-reels-lokasi-ggs-beauty.mp4", width: 1080, height: 1920, alt: "Video animasi Reels 9:16 Lokasi GGS Beauty: seorang pengendara motor matic berhelm merah muda menyusuri Jl. Cimanuk, Garut, lalu berhenti di GGS Beauty yang berada tepat di sebelah Pom Bensin Cimanuk", video: { poster: reelsLokasiSampul } },
   { label: "Reels Nail Art Remas Jeruk", src: reelsRemasJeruk, file: "ggs-beauty-reels-nail-art-remas-jeruk.mp4", width: 1080, height: 1920, alt: "Video Reels 9:16 tampak nyata: tangan dengan kuku nail art putih gading bermotif bunga kamboja, nude dan rose gold meremas jeruk segar sampai airnya menetes di pergelangan, latar merah muda polos", video: { poster: reelsRemasJerukSampul } },
   { label: "Feed Promo Hari Ini 50% Nail Art", src: feedPromoNailArt, file: "ggs-beauty-feed-promo-hari-ini-nail-art-50-HD.png", alt: "GGS Beauty, feed Promo Hari Ini Diskon 50%: tulisan tiga dimensi putih gading dan rose gold yang melayang di langit biru dengan kelopak sakura, pita Khusus Nail Art, di bawahnya botol-botol cat kuku dan tatakan GGS Studio Beauty di atas pasir dengan bunga sakura dan laut, pita footer berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Promo Hari Ini 50% Reflexy & Colouring", src: feedPromoReflexy, file: "ggs-beauty-feed-promo-hari-ini-reflexy-colouring-50-HD.png", alt: "GGS Beauty, feed Promo Hari Ini Diskon 50% Reflexy & Colouring: tulisan huruf tegak putih gading dan rose gold di atas foto salon, terapis memijat kaki pelanggan yang duduk di kursi salon sementara terapis lain mengeringkan rambutnya, label beranak panah Reflexy ke terapis yang duduk dan Colouring ke terapis yang berdiri, kalimat Kapan lagi? Treatment terjangkau, layanan super., pita footer berisi Instagram dan nomor WhatsApp" },

@@ -266,4 +266,4 @@
 - [x] Poster pengumuman "Full Booking Massage Pria" hari ini (Promo Bersama, paling atas), kata-kata diperbagus, ajakan reservasi untuk besok.
 - [x] Poster pengumuman "Full Booking Nail Art 09.00 – 12.30, Open 12.30 – 21.00" (Promo Bersama, paling atas).
 - [x] Poster Full Booking Nail Art: pakai foto nail art kiriman pemilik, fotonya diperbagus.
-- [x] Video animasi Reels rute motor ke GGS Beauty (dari Jayaraga & dari Bandung, patokan Pom Bensin Cimanuk) — slide di Cewek Terbaru
+- [x] Video animasi Reels "Lokasi GGS Beauty" (satu pengendara motor, patokan Pom Bensin Cimanuk; tanpa Bandung/Jayaraga/"Rute") — slide di Cewek Terbaru
