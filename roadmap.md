@@ -263,3 +263,4 @@
 - [x] Video Reels 9:16 tampak nyata: tangan berkuku nail art meremas jeruk (Cewek Terbaru, paling atas).
 - [x] Feed Before & After Hair Color GGS Beauty dari dua foto pemilik (rambut cokelat → merah burgundy), tampil di Cewek Terbaru.
 - [x] Before After Hair Color: tetap foto asli dipisah garis (bukan gambar AI, biar real), tulisan tidak menutupi rambut, tanpa bintang.
+- [x] Poster pengumuman "Full Booking Massage Pria" hari ini (Promo Bersama, paling atas), kata-kata diperbagus, ajakan reservasi untuk besok.

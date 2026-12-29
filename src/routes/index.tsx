@@ -19,6 +19,7 @@ import promoMassage from "@/assets/ggs-promo-desember-ceria-massage-50.png";
 import promoNailArt from "@/assets/ggs-promo-desember-ceria-nail-art-50.png";
 import promoKeratin from "@/assets/ggs-promo-desember-ceria-keratin-50.png";
 import promoColouring from "@/assets/ggs-promo-desember-ceria-colouring-50.png";
+import promoFullBooking from "@/assets/ggs-promo-full-booking-massage-pria.png";
 import promoKehabisan from "@/assets/ggs-promo-desember-ceria-jangan-kehabisan-50.png";
 import syarat from "@/assets/ggs-promo-weekend-syarat-reservasi-15.png";
 import reminder from "@/assets/ggs-reminder-promo-minggu-13-desember.png";
@@ -126,6 +127,7 @@ export const Route = createFileRoute("/")({
 type Poster = { label: string; src: string; file: string; alt: string; width?: number; height?: number; video?: { poster: string }; overlay?: boolean };
 
 const PROMO: Poster[] = [
+  { label: "Full Booking Massage Pria", src: promoFullBooking, file: "ggs-promo-full-booking-massage-pria-HD.png", alt: "GGS Beauty dan GGS Barber, Selasa 29 Desember 2026: Full Booking Massage Pria. Terima kasih antusiasnya, semua jadwal Massage Pria hari ini sudah terisi, amankan jadwal besok. Hari ini penuh, reservasi untuk besok, chat admin sekarang, admin fast respon 24 jam. Gambar pria berkaus hitam tersenyum sambil dipijat bahunya" },
   { label: "Admin Fast Respon 24 Jam – Promo 50%", src: promoKehabisan, file: "ggs-promo-desember-ceria-jangan-kehabisan-50-HD.png", alt: "GGS Beauty dan GGS Barber, promo hanya Selasa, 29 Desember 2026: Admin fast respon 24 jam. Jangan sampai kehabisan, saatnya mempercantik diri menyambut akhir tahun. Diskon 50% Massage, Nail Art, Keratin dan Colouring; wajib reservasi, chat admin sekarang, langsung kami balas. Tulisan tiga dimensi Admin Fast Respon 24 Jam di atas seorang wanita berambut panjang bergelombang yang tersenyum di taman spa saat senja." },
   { label: "Desember Ceria Colouring 50%", src: promoColouring, file: "ggs-promo-desember-ceria-colouring-50-HD.png", alt: "GGS Beauty dan GGS Barber, promo Desember Ceria hanya Selasa, 29 Desember 2026: diskon 50% khusus Colouring, wajib reservasi, hubungi admin untuk booking; tulisan tiga dimensi DESEMBER CERIA putih gading dan rose gold berhias bunga kamboja di atas pelanggan berambut panjang bergelombang warna cokelat karamel dilihat dari belakang yang rambutnya sedang diwarnai dengan kuas di atas kertas foil, mangkuk pewarna rambut di meja kecil di taman tropis" },
   { label: "Desember Ceria Keratin 50%", src: promoKeratin, file: "ggs-promo-desember-ceria-keratin-50-HD.png", alt: "GGS Beauty dan GGS Barber, promo Desember Ceria hanya Selasa, 29 Desember 2026: diskon 50% Keratin Treatment & Smoothing, wajib reservasi, hubungi admin untuk booking; tulisan tiga dimensi DESEMBER CERIA putih gading dan rose gold berhias bunga kamboja di atas pelanggan berambut panjang lurus berkilau dilihat dari belakang yang rambutnya sedang dicatok dengan catokan rose gold, mangkuk krim keratin dan botol perawatan di meja kecil di taman tropis" },
@@ -295,7 +297,7 @@ const selectClass =
 
 function Index() {
   // Opens on the group holding the newest work so it shows in the preview straight away.
-  const [group, setGroup] = useState(() => Math.max(0, GROUPS.findIndex((g) => g.label === "Cewek Terbaru")));
+  const [group, setGroup] = useState(() => Math.max(0, GROUPS.findIndex((g) => g.label === "Promo Bersama")));
   const [slide, setSlide] = useState(0);
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];

@@ -1,7 +1,7 @@
 """GGS Beauty x GGS Barber Nataru (Natal & Tahun Baru) promo poster, 2160x2880: 30% off selected treatments,
 14-31 Desember 2026, reservation with full payment only (no walk-ins). Full-bleed photo of a woman and a man in Santa
 hats under the lifted collab header and two-brand footer (build_contact_center_collab.py above its "# --- content" marker).
-Env PCT, DATES, WHAT, TERMS (two lines, 'a|b'), PHOTO_DY, PHOTO_SCALE, PLAK_Y (plaque top), SLOGAN/SLOGAN_Y (words over the art) and PITA=0 (no footer ribbons) override the offer words and the layout (the Desember Ceria 50% poster reuses this layout with a holiday artwork).
+Env PCT, KIRI (small line over PCT, default D I S K O N), DATES, WHAT, TERMS (two lines, 'a|b'), PHOTO_DY, PHOTO_SCALE, PLAK_Y (plaque top), SLOGAN/SLOGAN_Y (words over the art) and PITA=0 (no footer ribbons) override the offer words and the layout (the Desember Ceria 50% poster reuses this layout with a holiday artwork).
 Run with COLLAB_DIR holding collab.png, fonts/ (plus montserrat.ttf) and foto.png (the generated Santa-hat photo)."""
 import os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contact_center_collab.py')).read().split('# --- content')[0])
@@ -49,8 +49,10 @@ d = ImageDraw.Draw(img); d.rounded_rectangle((px0, py0, px1, py1), radius=80, fi
 img.paste(hgrad([RED, GL], [0, 1], px0, px1), (0, 0), ring)
 d = ImageDraw.Draw(img)
 lx = 470; cy = (py0 + py1) // 2 + 30
-d.text((lx, py0 + 98), 'D I S K O N', font=F('dmsans', 50, 700), fill=INK, anchor='mm')
-pf = M(150, 900); pw = d.textlength(PCT, font=pf)
+d.text((lx, py0 + 98), os.environ.get('KIRI', 'D I S K O N'), font=F('dmsans', 50, 700), fill=INK, anchor='mm')   # KIRI: small line over the big left word (a notice instead of a discount)
+ps = 150
+while d.textlength(PCT, font=M(ps, 900)) > 600: ps -= 4          # a word longer than a percentage shrinks to the left cell
+pf = M(ps, 900); pw = d.textlength(PCT, font=pf)
 tl = Image.new('L', (W, H), 0); ImageDraw.Draw(tl).text((lx, py0 + 196), PCT, font=pf, fill=255, anchor='mm')
 img.paste(hgrad([RED, RED_D], [0, 1], lx - pw / 2, lx + pw / 2), (0, 0), tl)
 d = ImageDraw.Draw(img)
