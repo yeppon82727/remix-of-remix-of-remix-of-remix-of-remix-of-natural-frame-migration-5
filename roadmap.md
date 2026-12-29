@@ -261,3 +261,4 @@
 - [x] Poster Desember Ceria Massage: foto pasangan dinaikkan dan diperbesar supaya tidak ada langit kosong di bawah judul.
 - [x] Poster Desember Ceria pengingat: "Jangan sampai kehabisan promo untuk persiapan akhir tahun dan mempercantik diri" + "Admin fast respon 24 jam untuk reservasi"; kata-katanya diperbagus
 - [x] Video Reels 9:16 tampak nyata: tangan berkuku nail art meremas jeruk (Cewek Terbaru, paling atas).
+- [x] Feed Before & After Hair Color GGS Beauty dari dua foto pemilik (rambut cokelat → merah burgundy), tampil di Cewek Terbaru.
