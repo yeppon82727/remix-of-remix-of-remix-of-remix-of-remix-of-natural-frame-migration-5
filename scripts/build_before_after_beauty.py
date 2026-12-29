@@ -1,7 +1,7 @@
 """GGS Beauty before/after photo for a feed slide, 2160x2880: two owner photos fill the canvas and meet on a slanted
-rose-gold cut (both in colour, since the point is the hair colour), a plum veil at the top carries the 3D title
-(ivory first word, rose-gold second word, plum extrusion, upright Playfair) and a spaced small-caps line, and
-BEFORE/AFTER pills sit above the footer zone. The result has no logo or footer: pass it as PHOTO to build_hair_beauty.py.
+white-and-pink cut (both in colour, since the point is the hair colour). The lettering is the lively sticker style the
+owner asked for: a big tilted hot-pink Poppins title with a thick white outline, a small white word beside a tilted pink
+pill (SUB='before|after!'), sparkles, and hand-drawn marker BEFORE/AFTER words with a swoosh underline above the footer zone. The result has no logo or footer: pass it as PHOTO to build_hair_beauty.py.
 Usage: build_before_after_beauty.py OUT BEFORE AFTER (env FONTS, JUDUL='HAIR|COLOR', SUB, OX_BEFORE, OX_AFTER, DY_BEFORE, DY_AFTER, ZOOM_BEFORE, ZOOM_AFTER)."""
 import os, sys
 import numpy as np
@@ -10,15 +10,14 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 OUT, BEFORE, AFTER = sys.argv[1:4]
 E = os.environ.get
 FONTS = E('FONTS', '/tmp/ba/fonts/')
-JUDUL = E('JUDUL', 'HAIR|COLOR').split('|')
-SUB = E('SUB', 'BEFORE  &  AFTER')
+JUDUL = E('JUDUL', 'Hair Color')
+SUB = E('SUB', 'before|after!').split('|')
 W, H = 2160, 2880
-IVORY, ROSE, ROSE_D, PLUM = (255, 246, 236), (232, 180, 160), (176, 112, 98), (58, 15, 36)
+WHITE, PINK, PINK_D, PLUM = (255, 255, 255), (238, 58, 140), (190, 24, 100), (58, 15, 36)
 XT, XB = 1210, 950                       # the cut runs from (XT, 0) to (XB, H)
-JUDUL_Y, JUDUL_H = int(E('JUDUL_Y', 500)), int(E('JUDUL_H', 250))
-LABEL_Y = int(E('LABEL_Y', 2360))
-def F(name, size, wght):
-    f = ImageFont.truetype(FONTS + name + '.ttf', size); f.set_variation_by_axes([wght]); return f
+JUDUL_Y, JUDUL_H = int(E('JUDUL_Y', 470)), int(E('JUDUL_H', 330))
+LABEL_Y = int(E('LABEL_Y', 2235))
+F = lambda name, size: ImageFont.truetype(FONTS + name + '.ttf', size)
 
 def panel(path, width, ox, dy, zoom):
     ph = ImageOps.exif_transpose(Image.open(path)).convert('RGB')
@@ -37,52 +36,59 @@ ImageDraw.Draw(m).polygon([(XT * S, 0), (W * S, 0), (W * S, H * S), (XB * S, H *
 m = m.resize((W, H), Image.LANCZOS)
 lay = Image.new('RGB', (W, H)); lay.paste(right, (XB, 0)); img.paste(lay, (0, 0), m)
 
-# plum veil at the top (behind logo and title) and a soft one at the bottom (behind the labels)
+# gentle shade at the very top and bottom only, so the photos stay bright
 ys = np.arange(H, dtype=np.float32)
-veil = np.interp(ys, [0, 520, 860, 1120], [.82, .78, .5, 0]) + np.interp(ys, [2150, 2600, H], [0, .45, .5])
-img.paste(Image.new('RGB', (W, H), (44, 12, 28)), (0, 0), Image.fromarray((np.clip(veil, 0, 1) * 255).astype(np.uint8)[:, None]).resize((W, H)))
+veil = np.interp(ys, [0, 500, 1000], [.38, .3, 0]) + np.interp(ys, [2150, 2600, H], [0, .3, .35])
+img.paste(Image.new('RGB', (W, H), (60, 10, 36)), (0, 0), Image.fromarray((np.clip(veil, 0, 1) * 255).astype(np.uint8)[:, None]).resize((W, H)))
 
-# rose-gold cut line with an ivory core
+# cut line: white with pink edges
 ov = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
-od.line((XT * S, 0, XB * S, H * S), fill=ROSE + (255,), width=18 * S)
-od.line((XT * S, 0, XB * S, H * S), fill=IVORY + (255,), width=6 * S)
+od.line((XT * S, 0, XB * S, H * S), fill=PINK + (255,), width=26 * S)
+od.line((XT * S, 0, XB * S, H * S), fill=WHITE + (255,), width=12 * S)
 ov = ov.resize((W, H), Image.LANCZOS); img.paste(ov, (0, 0), ov)
 
-# 3D title: both words on one line, extruded down-right in plum, soft shadow under it
-f = F('PlayfairDisplay', JUDUL_H, 900); d = ImageDraw.Draw(img)
-gap = round(JUDUL_H * .3); ws = [d.textlength(t, font=f) for t in JUDUL]; tw = sum(ws) + gap * (len(JUDUL) - 1)
-if tw > 1840:
-    f = F('PlayfairDisplay', round(JUDUL_H * 1840 / tw), 900); gap = round(f.size * .3)
-    ws = [d.textlength(t, font=f) for t in JUDUL]; tw = sum(ws) + gap * (len(JUDUL) - 1)
-T = Image.new('RGBA', (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(T); DEPTH = 16
-def words(dx, dy, cols, draw):
-    x = (W - tw) / 2
-    for t, w_, c in zip(JUDUL, ws, cols):
-        draw.text((x + dx, JUDUL_Y + dy), t, font=f, fill=c); x += w_ + gap
-sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); words(DEPTH + 10, DEPTH + 22, [(20, 4, 12, 200)] * 9, ImageDraw.Draw(sh))
-img.paste(sh.filter(ImageFilter.GaussianBlur(18)), (0, 0), sh.filter(ImageFilter.GaussianBlur(18)))
-for i in range(DEPTH, 0, -1): words(i, i, [ROSE_D + (255,), PLUM + (255,)] * 5, td)
-words(0, 0, [IVORY + (255,), ROSE + (255,)] * 5, td)
-img.paste(T, (0, 0), T); d = ImageDraw.Draw(img)
+def sticker(text, font, fill, edge, stroke, rot=0, pill=None):
+    """Text with a thick outline (or white text on a rounded pill), drop shadow, optionally rotated; returns RGBA."""
+    x0, y0, x1, y1 = font.getbbox(text, stroke_width=stroke); pad = 60
+    px, py = (round(font.size * .32), round(font.size * .16)) if pill else (0, 0)
+    L = Image.new('RGBA', (x1 - x0 + 2 * (pad + px), y1 - y0 + 2 * (pad + py)), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    if pill: d.rounded_rectangle((pad, pad, L.width - pad, L.height - pad), round(font.size * .3), fill=pill, outline=WHITE, width=10)
+    d.text((pad + px - x0, pad + py - y0), text, font=font, fill=fill, stroke_width=stroke, stroke_fill=edge)
+    a = L.getchannel('A'); sh = Image.new('RGBA', L.size, (70, 8, 40, 0)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(14)).point(lambda v: v * .55))
+    out = Image.new('RGBA', L.size, (0, 0, 0, 0)); out.paste(sh, (10, 18), sh); out.paste(L, (0, 0), L)
+    return out.rotate(rot, Image.BICUBIC, expand=True) if rot else out
+def put(layer, cx, cy): img.paste(layer, (round(cx - layer.width / 2), round(cy - layer.height / 2)), layer)
+def sparkle(cx, cy, r, col):
+    L = Image.new('RGBA', (4 * r, 4 * r), (0, 0, 0, 0)); d = ImageDraw.Draw(L); c = 2 * r; k = r * .22
+    pts = lambda rr, kk: [(c, c - rr), (c + kk, c - kk), (c + rr, c), (c + kk, c + kk), (c, c + rr), (c - kk, c + kk), (c - rr, c), (c - kk, c - kk)]
+    d.polygon(pts(r + 12, k + 10), fill=WHITE if col != WHITE else PINK); d.polygon(pts(r, k), fill=col)
+    put(L, cx, cy)
 
-# spaced small-caps line under the title with hairlines either side
-bot = JUDUL_Y + f.getbbox('H')[3] + DEPTH
-if SUB:
-    sf = F('Nunito', 54, 800); sw = d.textlength(SUB, font=sf); sy = bot + 78
-    d.text((W / 2, sy), SUB, font=sf, fill=IVORY, anchor='mm')
-    for sgn in (-1, 1):
-        x0 = W / 2 + sgn * (sw / 2 + 40); d.line((x0, sy, x0 + sgn * 220, sy), fill=ROSE, width=5)
+# title: big tilted pink word with a white sticker outline
+size = JUDUL_H
+while F('Poppins-ExtraBold', size).getlength(JUDUL) > 1680: size -= 6
+t = sticker(JUDUL, F('Poppins-ExtraBold', size), PINK, WHITE, 26, rot=4)
+put(t, W / 2 - 30, JUDUL_Y + t.height / 2)
+ty = JUDUL_Y + t.height
+# second row: small white word and a tilted pink pill
+a = sticker(SUB[0], F('Poppins-Black', 130), WHITE, PINK_D, 12, rot=4)
+b = sticker(SUB[1], F('Poppins-BlackItalic', 150), WHITE, None, 0, rot=4, pill=PINK)
+put(a, 1080, ty - 20); put(b, 1080 + a.width / 2 + b.width / 2 - 70, ty - 62)
+sparkle(250, JUDUL_Y + 70, 62, WHITE); sparkle(1930, JUDUL_Y + t.height - 40, 48, PINK); sparkle(370, ty + 20, 34, PINK)
 
-# BEFORE / AFTER pills
-def pill(text, cx, bg, fg, edge):
-    pf = F('Nunito', 84, 900); w_ = d.textlength(text, font=pf); hw, hh = w_ / 2 + 84, 78
-    d.rounded_rectangle((cx - hw, LABEL_Y, cx + hw, LABEL_Y + 2 * hh), hh, fill=bg, outline=edge, width=6)
-    d.text((cx, LABEL_Y + hh + 2), text, font=pf, fill=fg, anchor='mm')
-pill('BEFORE', 500, PLUM, IVORY, ROSE)
-pill('AFTER', 1640, ROSE, PLUM, IVORY)
+# hand-drawn BEFORE / AFTER with a swoosh underline
+def tulis(text, cx, col, edge):
+    L = sticker(text, F('CaveatBrush-Regular', 250), col, edge, 14, rot=3); put(L, cx, LABEL_Y + 110)
+    sw = Image.new('RGBA', (W * S, 400 * S), (0, 0, 0, 0)); sd = ImageDraw.Draw(sw); hw = L.width * .4; R = 1500
+    import math; ang = math.degrees(math.asin(hw / R))
+    for wd, c in ((36, edge), (16, col)):
+        sd.arc(((cx - R) * S, (300 - 2 * R) * S, (cx + R) * S, 300 * S), 90 - ang, 90 + ang, fill=c, width=wd * S)
+    sw = sw.resize((W, 400), Image.LANCZOS); img.paste(sw, (0, LABEL_Y), sw)
+tulis('BEFORE', 500, WHITE, PINK_D)
+tulis('AFTER', 1640, WHITE, PINK_D)
 # arrow badge on the cut
-cy = LABEL_Y + 78; cx = round(XT + (XB - XT) * cy / H)
-d.ellipse((cx - 92, cy - 92, cx + 92, cy + 92), fill=IVORY, outline=ROSE, width=8)
-d.line((cx - 42, cy, cx + 30, cy), fill=PLUM, width=14)
-d.polygon([(cx + 52, cy), (cx + 12, cy - 36), (cx + 12, cy + 36)], fill=PLUM)
+d = ImageDraw.Draw(img); cy = LABEL_Y + 110; cx = round(XT + (XB - XT) * cy / H)
+d.ellipse((cx - 100, cy - 100, cx + 100, cy + 100), fill=PINK, outline=WHITE, width=12)
+d.line((cx - 44, cy, cx + 30, cy), fill=WHITE, width=16)
+d.polygon([(cx + 56, cy), (cx + 12, cy - 40), (cx + 12, cy + 40)], fill=WHITE)
 img.save(OUT)
