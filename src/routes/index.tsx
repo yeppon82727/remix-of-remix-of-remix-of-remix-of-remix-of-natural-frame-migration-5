@@ -292,7 +292,8 @@ const selectClass =
   "w-full appearance-none rounded-xl border border-rose/25 bg-paper bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22%3E%3Cpath d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23b4536b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-[length:12px] bg-[right_14px_center] bg-no-repeat py-2.5 pl-4 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-rose";
 
 function Index() {
-  const [group, setGroup] = useState(0);
+  // Opens on the group holding the newest work so it shows in the preview straight away.
+  const [group, setGroup] = useState(() => Math.max(0, GROUPS.findIndex((g) => g.label === "Cewek Terbaru")));
   const [slide, setSlide] = useState(0);
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];
